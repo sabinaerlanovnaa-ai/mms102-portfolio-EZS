@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- ============================================================
+     index.html — ГЛАВНАЯ страница.
+     Каркас у всех страниц одинаковый:
+       <head>   → мета, шрифты, css/style.css, скрипты (defer)
+       <header> → навигация (одинаковая на всех страницах)
+       <main>   → уникальное содержимое страницы
+       <footer> → футер (одинаковый)
+     Текущий пункт меню отмечен aria-current="page" — CSS красит его по этому атрибуту.
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>folio — Multimedia Portfolio</title>
+  <meta name="description" content="A multimedia portfolio: image editing, video editing, audio editing and interactive 3D graphics.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237DE08C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- defer: скрипты выполняются по порядку после разбора HTML -->
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<style>
+  .person .avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    display: block;
+}
+</style>
+<body data-accent="green">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="icon-menu" data-icon="menu" data-size="20"></span>
+        <span class="icon-close" data-icon="close" data-size="20"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="image.html">Image</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="3d.html">3D</a></li>
+          <!-- <li><a href="team.html">Team</a></li> -->
+        </ul>
+      </nav>
+      <a class="btn btn-light header-cta" href="/team.html">EZS team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO: краткое введение в портфолио и автора/команду (требование задания) -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="eyebrow">MMS102 · Multimedia Portfolio</span>
+        <h1 class="display">Where image, motion, sound &amp; <span class="serif gradient-text">space</span> meet</h1>
+        <p class="lead">A multimedia portfolio by EZS. Edited photographs, films, audio design and interactive 3D models, each with its own story, tools and credits.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="image.html">Explore the work <span data-icon="arrow"></span></a>
+          <a class="btn btn-ghost" href="team.html">Meet the team</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карточки четырёх разделов. data-stagger = карточки появляются каскадом -->
+    <section class="section--tight" aria-labelledby="sections-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="sections-h">Four crafts, <span class="serif">one</span> portfolio</h2>
+          <p class="lead">Every section has its own page, with playable media and a full description of the work performed.</p>
+        </div>
+        <div class="card-grid" data-stagger>
+          <a class="card" href="image.html" style="--card-accent:var(--green)">
+            <div class="card-top"><span class="card-num">01</span><span class="card-pill">Gallery</span></div>
+            <!-- <div class="thumb" style="--h1:145;--h2:200"></div> -->
+             <div class="thumb" style="background: url('assets/images/student.png') center / cover;"></div>
+            <div class="card-body"><h3 class="h3">Image Editing</h3><p>Retouching, compositing and digital artwork. Open any frame in a full-window view.</p></div>
+            <div class="card-foot"><span>Open gallery</span><span class="card-arrow" data-icon="arrow" data-size="16"></span></div>
+          </a>
+          <a class="card" href="video.html" style="--card-accent:var(--amber)">
+            <div class="card-top"><span class="card-num">02</span><span class="card-pill">Film</span></div>
+            <!-- <div class="thumb" style="--h1:30;--h2:350"></div> -->
+            <div class="thumb" style="background: url('assets/images/creativeslump-cover.png') center / cover;"></div>
+            <div class="card-body"><h3 class="h3">Video Editing</h3><p>Cuts, transitions, titles and colour work with full playback controls.</p></div>
+            <div class="card-foot"><span>Watch films</span><span class="card-arrow" data-icon="arrow" data-size="16"></span></div>
+          </a>
+          <a class="card" href="audio.html" style="--card-accent:var(--sky)">
+            <div class="card-top"><span class="card-num">03</span><span class="card-pill">Sound</span></div>
+            <!-- <div class="thumb" style="--h1:200;--h2:260"></div> -->
+             <div class="thumb" style="background: url('assets/images/audio-cover5.png') center / cover;"></div>
+            <div class="card-body"><h3 class="h3">Audio Editing</h3><p>Recordings, soundscapes and mixes as labelled, playable tracks.</p></div>
+            <div class="card-foot"><span>Listen</span><span class="card-arrow" data-icon="arrow" data-size="16"></span></div>
+          </a>
+          <a class="card" href="3d.html" style="--card-accent:var(--violet)">
+            <div class="card-top"><span class="card-num">04</span><span class="card-pill">Viewer</span></div>
+            <!-- <div class="thumb" style="--h1:260;--h2:300"></div> -->
+            <div class="thumb" style="background: url('assets/images/fountain-coverі.png') center / cover;"></div>
+            <div class="card-body"><h3 class="h3">3D Graphics</h3><p>Orbit, zoom and inspect textured models in a live 3D viewer.</p></div>
+            <div class="card-foot"><span>Open viewer</span><span class="card-arrow" data-icon="arrow" data-size="16"></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая лента: плитки создаёт main.js из массива images в data.js (aria-hidden — это декор) -->
+    <section class="section--tight" aria-label="Selected frames" aria-hidden="true">
+      <div class="marquee">
+        <div class="marquee-row" data-marquee></div>
+        <div class="marquee-row marquee-row--reverse" data-marquee></div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="about-h">
+      <div class="container about">
+        <div class="stack" data-reveal>
+          <span class="eyebrow">About</span>
+          <h2 class="h2" id="about-h">Hello, we are <span class="serif accent">EZS</span></h2>
+          <p class="lead">[Two or three sentences about who you are, what you make and what this portfolio shows. Mention the course, the tools you use most and what visitors should notice.]</p>
+          <a class="cta-link" href="team.html">See who did what <span class="card-arrow" data-icon="arrow" data-size="16"></span></a>
+        </div>
+        <div class="stack" data-stagger style="gap:12px">
+          <!-- <div class="person"><span class="avatar" style="--hue:145" aria-hidden="true"></span><div class="person-meta"><strong>Sultankazy Sabina</strong><span class="small">MMS</span></div><span class="person-gh">@sabina</span></div>
+          <div class="person"><span class="avatar" style="--hue:200" aria-hidden="true"></span><div class="person-meta"><strong>Mardanova Erkezhan</strong><span class="small">MMS</span></div><span class="person-gh">@erkezhan</span></div>
+          <div class="person"><span class="avatar" style="--hue:30" aria-hidden="true"></span><div class="person-meta"><strong>Aikeshova Zhanerke</strong><span class="small">MMS</span></div><span class="person-gh">@zhanerke</span></div> -->
+
+          <div class="person">
+  <img class="avatar" src="assets/images/sabina.jpg" alt="Sultankazy Sabina">
+  <div class="person-meta">
+    <strong>Sultankazy Sabina</strong>
+    <span class="small">MMS</span>
+  </div>
+  <span class="person-gh">@sabinaerlanovna</span>
+</div>
+
+<div class="person">
+  <img class="avatar" src="assets/images/erkezhan.jpeg" alt="Mardanova Erkezhan">
+  <div class="person-meta">
+    <strong>Mardanova Erkezhan</strong>
+    <span class="small">MMS</span>
+  </div>
+  <span class="person-gh">@erkezhanmardanova</span>
+</div>
+
+<div class="person">
+  <img class="avatar" src="assets/images/zhanerke.jpeg" alt="Aikeshova Zhanerke">
+  <div class="person-meta">
+    <strong>Aikeshova Zhanerke</strong>
+    <span class="small">MMS</span>
+  </div>
+  <span class="person-gh">@zhanerkeaikeshova</span>
+</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight">
+      <div class="container cta" data-reveal>
+        <p class="lead" style="max-width:none">Ready to explore</p>
+        <p class="h2">the <span class="serif gradient-text">collection</span></p>
+        <a class="cta-link" href="image.html">Start with the image gallery <span class="card-arrow" data-icon="arrow" data-size="16"></span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+          <p>A multimedia portfolio: image, video, audio and 3D work shown in one visual language.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="pill-list">
+            <li><a class="pill" href="index.html" aria-current="page">Home</a></li>
+            <li><a class="pill" href="image.html">Image Editing</a></li>
+            <li><a class="pill" href="video.html">Video Editing</a></li>
+            <li><a class="pill" href="audio.html">Audio Editing</a></li>
+            <li><a class="pill" href="3d.html">3D Graphics</a></li>
+            <li><a class="pill" href="team.html">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <h2 class="footer-title">Credits &amp; tools</h2>
+          <ul class="info-list">
+            <li><strong>Code</strong> — HTML, CSS, JavaScript, Canvas 2D</li>
+            <li><strong>3D viewer</strong> — Three.js</li>
+            <li><strong>Type</strong> — Inter, Instrument Serif (Google Fonts)</li>
+          </ul>
+        </div>
+        <!-- <button class="chip" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button> -->
+        <p class="small">© 2026 EZS SDU</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
