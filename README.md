@@ -8,7 +8,7 @@ Final project for MMS102: a multi-page interactive portfolio presenting image ed
 |---|---|
 | [Sabina Erlanovna] | [@sabinaerlanovnaa-ai] |
 | [Mardanova Erkezhan] | [@yerkezhanMardanova] |
-| [Zhanerke Aikeshova] | [@github-username] |
+| [Zhanerke Aikeshova] | [@ZhanerkeAikeshova] |
 
 Individual contributions are documented on the website (`team.html`) and in the contribution report `CONTRIBUTIONS.md`.
 
