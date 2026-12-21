@@ -1,0 +1,200 @@
+<!doctype html>
+<!-- ============================================================
+     team.html — Team Contributions (требование задания: раздел на сайте + отчёт).
+     Страница полностью статическая, JS нужен только общий (меню, иконки, появление).
+     Таблица — настоящий <table>: скринридеры читают её как таблицу.
+     На телефоне таблица скроллится по горизонтали ВНУТРИ своей рамки (.table-wrap),
+     а страница целиком не уезжает вбок.
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team Contributions — folio</title>
+  <meta name="description" content="Who made what: team members, areas of responsibility and related files.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237DE08C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+
+ <style>
+    .avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    flex-shrink: 0;
+}
+  </style>
+<body data-accent="amber">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="icon-menu" data-icon="menu" data-size="20"></span>
+        <span class="icon-close" data-icon="close" data-size="20"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="image.html">Image</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="3d.html">3D</a></li>
+          <!-- <li><a href="team.html" aria-current="page">Team</a></li> -->
+        </ul>
+      </nav>
+       <a class="btn btn-light header-cta" href="/team.html">EZS team</a>
+    </div>
+
+    
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">05 · Team Contributions</span>
+        <div class="page-hero-row">
+          <h1 class="display">Who made <span class="serif accent">what</span></h1>
+          <p class="lead">Each team member’s primary responsibilities, individual contributions, and the corresponding portfolio sections and materials they created. Although tasks were divided, all members collaborated and supported one another throughout the project.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="members-h">
+      <div class="container">
+        <div class="section-head"><h2 class="h2" id="members-h">The <span class="serif accent">team</span></h2></div>
+        <div class="card-grid" data-stagger>
+          
+          <article class="card member">
+            <!-- <span class="avatar" style="--hue:200" aria-hidden="true"></span> -->
+             <img class="avatar" src="assets/images/erkezhan.jpeg" alt="Mardanova Erkezhan">
+            <div class="stack" style="gap:4px"><h3 class="h3">Erkezhan Mardanova</h3></div>
+            <a class="btn btn-ghost" href="https://github.com/">@erkezhanmardanova</a>
+            <div class="tags"><span class="tag">Video</span><span class="tag">3D objects</span></div>
+          </article>
+          <article class="card member">
+            <!-- <span class="avatar" style="--hue:270" aria-hidden="true"></span> -->
+             <img class="avatar" src="assets/images/zhanerke.jpeg" alt="Aikeshova Zhanerke">
+            <div class="stack" style="gap:4px"><h3 class="h3">Zhanerke Aikeshova</h3></div>
+            <a class="btn btn-ghost" href="https://github.com/">@zhanerkeaikeshova</a>
+            <div class="tags"><span class="tag">Audio</span><span class="tag">Video</span></div>
+          </article>
+          <article class="card member">
+            <!-- <span class="avatar" style="--hue:35" aria-hidden="true"></span> -->
+             <img class="avatar" src="assets/images/sabina.jpg" alt="Sultankazy Sabina">
+            <div class="stack" style="gap:4px"><h3 class="h3">Sabina Sultankazy</h3></div>
+            <a class="btn btn-ghost" href="https://github.com/">@sabinaerlanovna</a>
+            <div class="tags"><span class="tag">Image</span><span class="tag">HTML/CSS/JS</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="table-h">
+      <div class="container">
+        <div class="section-head"><h2 class="h2" id="table-h">Contribution <span class="serif accent">report</span></h2></div>
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table-h">
+          <table>
+            <caption class="visually-hidden">Team contributions by student, area, work completed and files</caption>
+            <thead>
+              <tr><th scope="col">Student name</th><th scope="col">Area of responsibility</th><th scope="col">Specific work completed</th><th scope="col">Related files / sections</th></tr>
+            </thead>
+            <!-- <tbody>
+              <tr><td>[Full name]</td><td>Image Editing</td><td>[Detailed description of the individual contribution.]</td><td><code>image.html</code>, <code>js/gallery.js</code></td></tr>
+              <tr><td>[Full name]</td><td>Video Editing</td><td>[Detailed description of the individual contribution.]</td><td><code>video.html</code>, <code>js/video.js</code></td></tr>
+              <tr><td>[Full name]</td><td>Audio Editing</td><td>[Detailed description of the individual contribution.]</td><td><code>audio.html</code>, <code>js/audio.js</code></td></tr>
+              <tr><td>[Full name]</td><td>3D Graphics</td><td>[Detailed description of the individual contribution.]</td><td><code>3d.html</code>, <code>js/viewer.js</code></td></tr>
+              <tr><td>[Full name]</td><td>Website design &amp; CSS</td><td>[Detailed description of the individual contribution.]</td><td><code>css/style.css</code>, <code>index.html</code></td></tr>
+              <tr><td>[Full name]</td><td>Testing &amp; documentation</td><td>[Detailed description of the individual contribution.]</td><td><code>README.md</code>, contribution report</td></tr>
+            </tbody> -->
+            <tbody>
+
+  <tr>
+    <td>Sabina Sultankazy</td>
+    <td>Website Development, Coding &amp; Photoshop (Images)</td>
+    <td>Responsible for the complete website development. Also created and edited personal image projects using Adobe Photoshop.</td>
+    <td><code>index.html</code>, <code>css/style.css</code>, <code>js/</code>, <code>image.html</code></td>
+  </tr>
+  <tr>
+    <td>Erkezhan Mardanova</td>
+    <td>3D Objects &amp; Video</td>
+    <td>Responsible for creating 3D objects and preparing personal video projects presented in the portfolio.</td>
+    <td><code>3d.html</code>, <code>video.html</code>, <code>js/viewer.js</code></td>
+  </tr>
+  <tr>
+    <td>Zhanerke Aikeshova</td>
+    <td>Audio &amp; Video</td>
+    <td>Responsible for creating and editing audio projects and preparing personal video materials for the portfolio.</td>
+    <td><code>audio.html</code>, <code>video.html</code></td>
+  </tr>
+  
+
+</tbody>
+
+          </table>
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- <section class="section--tight" aria-label="Animations and libraries">
+      <div class="container split" style="align-items:stretch">
+        <div class="panel" data-reveal>
+          <h2 class="h3">Interface animations</h2>
+          <ul class="info-list">
+            <li><strong>Card hover lift</strong>CSS transform + shadow, 0.25s ease-out. [Responsible: name]</li>
+            <li><strong>Content reveal on scroll</strong>CSS transition + IntersectionObserver, 0.7s. [Responsible: name]</li>
+            <li><strong>Gallery open / close</strong>Native &lt;dialog&gt; with CSS fade, JavaScript navigation. [Responsible: name]</li>
+            <li><strong>Page fade between pages</strong>CSS View Transitions; pages remain separate HTML files. [Responsible: name]</li>
+            <li><strong>Reduced motion</strong>prefers-reduced-motion plus a footer toggle disable non-essential animation.</li>
+          </ul>
+        </div>
+       
+      </div>
+    </section> -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+          <p>A multimedia portfolio: image, video, audio and 3D work shown in one visual language.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="pill-list">
+            <li><a class="pill" href="index.html">Home</a></li>
+            <li><a class="pill" href="image.html">Image Editing</a></li>
+            <li><a class="pill" href="video.html">Video Editing</a></li>
+            <li><a class="pill" href="audio.html">Audio Editing</a></li>
+            <li><a class="pill" href="3d.html">3D Graphics</a></li>
+            <li><a class="pill" href="team.html" aria-current="page">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <h2 class="footer-title">Credits &amp; tools</h2>
+          <ul class="info-list">
+            <li><strong>Code</strong> — HTML, CSS, JavaScript, Canvas 2D</li>
+            <li><strong>3D viewer</strong> — Three.js</li>
+            <li><strong>Type</strong> — Inter, Instrument Serif (Google Fonts)</li>
+          </ul>
+        </div>
+        <!-- <button class="chip" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button> -->
+        <p class="small">© 2026 EZS</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

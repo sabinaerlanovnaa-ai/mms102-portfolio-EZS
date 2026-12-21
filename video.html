@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- ============================================================
+     video.html — раздел VIDEO EDITING.
+     • <video id="video-player" controls> — нативный плеер: play/pause, перемотка,
+       громкость и ПОЛНОЭКРАННЫЙ режим уже встроены (требование задания)
+     • #video-list заполняет js/video.js из PORTFOLIO.videos
+     • Нет autoplay — звук никогда не стартует сам
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Editing — folio</title>
+  <meta name="description" content="Edited films demonstrating sequencing, transitions, titles, colour correction and audiovisual sync.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237DE08C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/video.js" defer></script>
+</head>
+<body data-accent="amber">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="icon-menu" data-icon="menu" data-size="20"></span>
+        <span class="icon-close" data-icon="close" data-size="20"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="image.html">Image</a></li>
+          <li><a href="video.html" aria-current="page">Video</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="3d.html">3D</a></li>
+          <!-- <li><a href="team.html">Team</a></li> -->
+        </ul>
+      </nav>
+           <a class="btn btn-light header-cta" href="/team.html">EZS team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">02 · Video Editing</span>
+        <div class="page-hero-row">
+          <h1 class="display">Cuts that <span class="serif accent">move</span></h1>
+          <p class="lead">Sequencing, transitions, titles, colour and audiovisual sync. Every film plays here with full controls. Nothing starts on its own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="player-h">
+      <div class="container split split--media">
+        <div class="player">
+          <!-- preload="metadata": грузим только длительность, не весь файл — быстрее страница -->
+          <video id="video-player" controls playsinline preload="metadata" aria-label="Video player"></video>
+          <p class="status-msg" id="video-error" role="alert" hidden></p>
+        </div>
+        <div class="panel">
+          <div class="stack" style="gap:8px">
+            <p class="panel-kicker" id="video-meta"></p>
+            <h2 class="panel-title" id="player-h"></h2>
+          </div>
+          <div class="tags" id="video-tags"></div>
+          <dl class="facts" id="video-facts"></dl>
+          <div class="author">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><p class="author-name" id="video-author"></p><p class="author-role" id="video-role"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="all-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="all-h">All <span class="serif accent">projects</span></h2>
+        </div>
+        <div class="card-grid" id="video-list" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+          <p>A multimedia portfolio: image, video, audio and 3D work shown in one visual language.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="pill-list">
+            <li><a class="pill" href="index.html">Home</a></li>
+            <li><a class="pill" href="image.html">Image Editing</a></li>
+            <li><a class="pill" href="video.html" aria-current="page">Video Editing</a></li>
+            <li><a class="pill" href="audio.html">Audio Editing</a></li>
+            <li><a class="pill" href="3d.html">3D Graphics</a></li>
+            <li><a class="pill" href="team.html">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <h2 class="footer-title">Credits &amp; tools</h2>
+          <ul class="info-list">
+            <li><strong>Code</strong> — HTML, CSS, JavaScript, Canvas 2D</li>
+            <li><strong>3D viewer</strong> — Three.js</li>
+            <li><strong>Type</strong> — Inter, Instrument Serif (Google Fonts)</li>
+          </ul>
+        </div>
+        <!-- <button class="chip" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button> -->
+        <p class="small">© 2026 EZS SDU</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
