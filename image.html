@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- ============================================================
+     image.html — раздел IMAGE EDITING.
+     Что здесь происходит:
+       • #gallery-grid / #gallery-filters — пустые контейнеры; js/gallery.js
+         заполняет их карточками из PORTFOLIO.images (data.js)
+       • <dialog id="lightbox"> — полноэкранный просмотр (нативный диалог)
+       • <canvas id="compare-canvas"> — сравнение «до/после»; рисует js/compare.js (Canvas 2D)
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Editing — folio</title>
+  <meta name="description" content="Edited photographs, compositions and digital artwork with full-window viewing.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237DE08C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+  <script src="js/compare.js" defer></script>
+</head>
+<body data-accent="green">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="icon-menu" data-icon="menu" data-size="20"></span>
+        <span class="icon-close" data-icon="close" data-size="20"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="image.html" aria-current="page">Image</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="3d.html">3D</a></li>
+          <!-- <li><a href="team.html">Team</a></li> -->
+        </ul>
+      </nav>
+            <a class="btn btn-light header-cta" href="/team.html">EZS team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">01 · Image Editing</span>
+        <div class="page-hero-row">
+          <h1 class="display">Frames, <span class="serif accent">reworked</span></h1>
+          <p class="lead">Photographs, compositions and digital artwork. Select any image to open it full-window at its original proportions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-label="Image gallery">
+      <div class="container">
+        <div class="toolbar-row">
+          <div class="filters" id="gallery-filters" role="group" aria-label="Filter images by category"></div>
+          <p class="small" id="gallery-count" aria-live="polite"></p>
+        </div>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Canvas 2D: интерактивное сравнение до/после -->
+    <section class="section--tight" aria-labelledby="compare-h">
+      <div class="container split" style="align-items:center">
+        <div class="stack" data-reveal>
+          <span class="eyebrow">Canvas 2D · interactive</span>
+          <h2 class="h2" id="compare-h">Before <span class="serif">&amp;</span> after</h2>
+          <p class="lead">Drag the handle, or use the slider with arrow keys, to reveal the original beside the edit. Drawn on a canvas element and redrawn when the layout resizes.</p>
+        </div>
+        <div data-reveal>
+          <div class="compare" id="compare">
+            <canvas id="compare-canvas" role="img" aria-label="Before and after comparison of an edited photograph"></canvas>
+            <span class="compare-label compare-label--l">Before</span>
+            <span class="compare-label compare-label--r">After</span>
+          </div>
+          <label class="range-row">Compare
+            <input class="range" id="compare-range" type="range" min="0" max="100" value="50" aria-label="Before and after position">
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox: нативный <dialog>. Открывается из gallery.js методом showModal().
+       Esc закрывает, фокус возвращается на карточку, фон не кликабелен — всё бесплатно. -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lb-title">
+    <button class="icon-btn lb-close" id="lb-close" type="button" aria-label="Close full-window view" data-icon="close"></button>
+    <div class="lb-stage" id="lb-stage">
+      <p class="lb-count" id="lb-count" aria-live="polite"></p>
+      <button class="icon-btn lb-nav lb-prev" id="lb-prev" type="button" aria-label="Previous image" data-icon="prev"></button>
+      <figure class="lb-figure">
+        <img id="lb-img" alt="">
+        <div class="ph" id="lb-ph" role="img" hidden></div>
+      </figure>
+      <button class="icon-btn lb-nav lb-next" id="lb-next" type="button" aria-label="Next image" data-icon="next"></button>
+    </div>
+    <aside class="lb-info">
+      <p class="lb-cat" id="lb-category"></p>
+      <h2 class="lb-title" id="lb-title"></h2>
+      <dl class="facts" id="lb-facts"></dl>
+      <div class="author">
+        <span class="avatar" aria-hidden="true"></span>
+        <div><p class="author-name" id="lb-author"></p><p class="author-role" id="lb-role"></p></div>
+      </div>
+    </aside>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+          <p>A multimedia portfolio: image, video, audio and 3D work shown in one visual language.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="pill-list">
+            <li><a class="pill" href="index.html">Home</a></li>
+            <li><a class="pill" href="image.html" aria-current="page">Image Editing</a></li>
+            <li><a class="pill" href="video.html">Video Editing</a></li>
+            <li><a class="pill" href="audio.html">Audio Editing</a></li>
+            <li><a class="pill" href="3d.html">3D Graphics</a></li>
+            <li><a class="pill" href="team.html">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <h2 class="footer-title">Credits &amp; tools</h2>
+          <ul class="info-list">
+            <li><strong>Code</strong> — HTML, CSS, JavaScript, Canvas 2D</li>
+            <li><strong>3D viewer</strong> — Three.js</li>
+            <li><strong>Type</strong> — Inter, Instrument Serif (Google Fonts)</li>
+          </ul>
+        </div>
+        <!-- <button class="chip" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button> -->
+        <p class="small">© 2026 EZS SDU</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

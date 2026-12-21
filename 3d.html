@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- ============================================================
+     3d.html — раздел 3D GRAPHICS.
+     • importmap говорит браузеру, где лежит библиотека Three.js (адрес для слова 'three')
+     • js/viewer.js — ES-модуль (type="module"): импортирует Three.js, строит сцену,
+       грузит .glb из PORTFOLIO.models и рисует её в <div id="viewer">
+     • Из-за ES-модулей страницу нужно открывать через локальный сервер (см. README)
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Graphics — folio</title>
+  <meta name="description" content="Textured 3D models in an interactive viewer: rotate, zoom and inspect.">
+  <meta name="theme-color" content="#07080a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2307080A'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237DE08C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="js/viewer.js"></script>
+</head>
+<body data-accent="violet">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="icon-menu" data-icon="menu" data-size="20"></span>
+        <span class="icon-close" data-icon="close" data-size="20"></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="image.html">Image</a></li>
+          <li><a href="video.html">Video</a></li>
+          <li><a href="audio.html">Audio</a></li>
+          <li><a href="3d.html" aria-current="page">3D</a></li>
+          <!-- <li><a href="team.html">Team</a></li> -->
+        </ul>
+      </nav>
+      <!-- <a class="btn btn-light header-cta" href="video.html">Watch the reel</a> -->
+             <a class="btn btn-light header-cta" href="/team.html">EZS team</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <span class="eyebrow">04 · 3D Graphics</span>
+        <div class="page-hero-row">
+          <h1 class="display">Hold a <span class="serif accent">dimension</span></h1>
+          <p class="lead">Textured models you can orbit and zoom in a live Three.js viewer. Drag to rotate, use the magnifier to change the size, arrow keys when the viewer is focused.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="viewer-h">
+      <h2 class="visually-hidden" id="viewer-h">3D viewer</h2>
+      <div class="container split split--media">
+        <div class="viewer-shell" id="viewer-shell">
+          <div class="viewer" id="viewer">
+            <span class="viewer-badge viewer-badge--tl">Three.js · glTF</span>
+            <span class="viewer-badge viewer-badge--tr">Drag to rotate</span>
+            <p class="status-msg viewer-status" id="viewer-status" role="status" hidden></p>
+            <div class="loupe" id="loupe">
+              <div class="loupe-panel" id="loupe-panel" role="group" aria-label="Model size" hidden>
+                <button type="button" id="zoom-out" aria-label="Smaller">−</button>
+                <output id="zoom-value" aria-live="polite">100%</output>
+                <button type="button" id="zoom-in" aria-label="Bigger">+</button>
+                <button type="button" id="btn-reset" aria-label="Reset size and angle"><span data-icon="reset"></span></button>
+              </div>
+              <button class="loupe-btn" id="btn-loupe" type="button" aria-label="Model size" aria-expanded="false" aria-controls="loupe-panel"><span data-icon="loupe" data-size="20"></span></button>
+            </div>
+          </div>
+          <div class="toolbar" role="toolbar" aria-label="Viewer controls">
+            <button class="tool-btn" id="btn-rotate" type="button"><span data-icon="rotate"></span><span id="rotate-label">Stop</span></button>
+            <button class="tool-btn" id="btn-wire" type="button" aria-pressed="false"><span data-icon="wire"></span>Wireframe</button>
+            <button class="tool-btn" id="btn-full" type="button" aria-pressed="false"><span data-icon="expand"></span>Full screen</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="stack" style="gap:8px">
+            <p class="panel-kicker" id="model-tag"></p>
+            <h2 class="panel-title" id="model-title"></h2>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><strong id="stat-tris">–</strong><span>Triangles</span></div>
+            <div class="stat"><strong id="stat-mats">–</strong><span>Materials</span></div>
+            <div class="stat"><strong id="stat-tex">–</strong><span>Textures</span></div>
+          </div>
+          <dl class="facts" id="model-facts"></dl>
+          <div class="author">
+            <span class="avatar" aria-hidden="true"></span>
+            <div><p class="author-name" id="model-author"></p><p class="author-role" id="model-role"></p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section--tight" aria-labelledby="models-h">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="h2" id="models-h">All <span class="serif accent">models</span></h2>
+        </div>
+        <div class="card-grid" id="model-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <a class="brand" href="index.html" aria-label="folio — home">folio<span>.</span></a>
+          <p>A multimedia portfolio: image, video, audio and 3D work shown in one visual language.</p>
+        </div>
+        <nav aria-label="Footer navigation">
+          <ul class="pill-list">
+            <li><a class="pill" href="index.html">Home</a></li>
+            <li><a class="pill" href="image.html">Image Editing</a></li>
+            <li><a class="pill" href="video.html">Video Editing</a></li>
+            <li><a class="pill" href="audio.html">Audio Editing</a></li>
+            <li><a class="pill" href="3d.html" aria-current="page">3D Graphics</a></li>
+            <li><a class="pill" href="team.html">Team</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-card">
+        <div class="stack" style="gap:14px">
+          <h2 class="footer-title">Credits &amp; tools</h2>
+          <ul class="info-list">
+            <li><strong>Code</strong> — HTML, CSS, JavaScript, Canvas 2D</li>
+            <li><strong>3D viewer</strong> — Three.js</li>
+            <li><strong>Type</strong> — Inter, Instrument Serif (Google Fonts)</li>
+          </ul>
+        </div>
+        <!-- <button class="chip" id="motion-toggle" type="button" aria-pressed="false">Reduce motion</button> -->
+        <p class="small">© 2026 EZS SDU</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
